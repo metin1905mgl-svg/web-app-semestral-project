@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ employee['name'] }} - Employee Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h1 class="mb-4">Employee Details</h1>
+        
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-4">{{ employee['name'] }}</h5>
+                
+                <table class="table table-borderless">
+                    <tr>
+                        <th width="30%">Employee ID:</th>
+                        <td>{{ employee['id'] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Name:</th>
+                        <td>{{ employee['name'] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Department:</th>
+                        <td>{{ employee['department'] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Role:</th>
+                        <td>{{ employee['role'] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Salary:</th>
+                        <td>${{ "%.2f"|format(employee['salary']) }}</td>
+                    </tr>
+                </table>
+                
+                <div class="mt-4">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary">Back to List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

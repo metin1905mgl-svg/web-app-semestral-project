@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Import CSV - Employee Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h1 class="mb-4">Import Employees from CSV</h1>
+        
+        <div class="card">
+            <div class="card-body">
+                <p class="text-muted mb-4">
+                    Upload a CSV file with the following columns: <strong>name, department, role, salary</strong>
+                </p>
+                
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Select CSV File</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".csv" required>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Upload and Import</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">CSV Format Example</h5>
+                <pre class="bg-light p-3"><code>name,department,role,salary
+John Doe,IT,Software Engineer,75000
+Jane Smith,HR,HR Manager,65000</code></pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
